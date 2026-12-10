@@ -24,11 +24,9 @@ async def main():
         }
     )
 
-    import os
-    os.environ["GROQ_API_KEY"]=os.getenv("GROQ_API_KEY")
 
     tools=await client.get_tools()
-    model=ChatGroq(model="qwen-qwq-32b")
+    model=ChatGroq(model="openai/gpt-oss-20b")
     agent=create_react_agent(
         model,tools
     )
